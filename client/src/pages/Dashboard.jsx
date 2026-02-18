@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useQuery } from 'react-query'
 import {
   Grid,
@@ -51,7 +51,7 @@ const animatedCardStyle = (bgColor) => ({
 const Dashboard = () => {
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [visitorCount, setVisitorCount] = useState('192915+')
+  const [visitorCount] = useState('192915+')
 
   // Fetch appointments
   const { data: appointmentsData, isLoading: appointmentsLoading } = useQuery(
@@ -67,16 +67,6 @@ const Dashboard = () => {
     { enabled: user?.role === 'doctor', refetchInterval: 60000 }
   )
 
-  // Visitor count
-  useEffect(() => {
-    const fetchVisitorCount = async () => {
-      const res = await api.get('/visitor-count')
-      setVisitorCount(res.data.count)
-    }
-    fetchVisitorCount()
-    const interval = setInterval(fetchVisitorCount, 10000)
-    return () => clearInterval(interval)
-  }, [])
 
   const appointments = appointmentsData?.appointments || []
   const medicalRecords = medicalRecordsData?.medicalRecords || []
@@ -167,8 +157,8 @@ const Dashboard = () => {
             <Card sx={animatedCardStyle('#1976d2')}>
               <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Box display="flex" alignItems="center">
-                  <Avatar sx={{ 
-                    bgcolor: '#1565c0', 
+                  <Avatar sx={{
+                    bgcolor: '#1565c0',
                     mr: { xs: 1.5, sm: 2 },
                     width: { xs: 36, sm: 40 },
                     height: { xs: 36, sm: 40 }
@@ -194,8 +184,8 @@ const Dashboard = () => {
             <Card sx={animatedCardStyle('#f57c00')}>
               <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Box display="flex" alignItems="center">
-                  <Avatar sx={{ 
-                    bgcolor: '#ef6c00', 
+                  <Avatar sx={{
+                    bgcolor: '#ef6c00',
                     mr: { xs: 1.5, sm: 2 },
                     width: { xs: 36, sm: 40 },
                     height: { xs: 36, sm: 40 }
@@ -221,8 +211,8 @@ const Dashboard = () => {
             <Card sx={animatedCardStyle('#2e7d32')}>
               <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Box display="flex" alignItems="center">
-                  <Avatar sx={{ 
-                    bgcolor: '#1b5e20', 
+                  <Avatar sx={{
+                    bgcolor: '#1b5e20',
                     mr: { xs: 1.5, sm: 2 },
                     width: { xs: 36, sm: 40 },
                     height: { xs: 36, sm: 40 }
@@ -248,8 +238,8 @@ const Dashboard = () => {
             <Card sx={animatedCardStyle('#0288d1')}>
               <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                 <Box display="flex" alignItems="center">
-                  <Avatar sx={{ 
-                    bgcolor: '#01579b', 
+                  <Avatar sx={{
+                    bgcolor: '#01579b',
                     mr: { xs: 1.5, sm: 2 },
                     width: { xs: 36, sm: 40 },
                     height: { xs: 36, sm: 40 }
@@ -405,7 +395,7 @@ const Dashboard = () => {
                 <Box>
                   <Typography variant="h6">Dr. Santosh Desai</Typography>
                   <Typography variant="body2" color="text.secondary">
-                   BHMS CCH
+                    BHMS CCH
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     25+ years of experience
@@ -427,7 +417,7 @@ const Dashboard = () => {
           </Card>
         </Box>
       )}
-            {user?.role === 'patient' && (
+      {user?.role === 'patient' && (
         <Box sx={{ mt: 4 }}>
           <Card sx={{ maxWidth: 600, margin: '0 auto' }}>
             <CardContent>
@@ -439,7 +429,7 @@ const Dashboard = () => {
                 <Box>
                   <Typography variant="h6">Dr. Rohini Desai</Typography>
                   <Typography variant="body2" color="text.secondary">
-                   BHMS MD Hom
+                    BHMS MD Hom
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     25+ years of experience
@@ -471,37 +461,37 @@ const Dashboard = () => {
             </Typography>
             <Grid container spacing={{ xs: 2, sm: 3 }}>
               <Grid item xs={12} md={6}>
-                <TextField 
-                  fullWidth 
-                  label="Name" 
-                  variant="outlined" 
+                <TextField
+                  fullWidth
+                  label="Name"
+                  variant="outlined"
                   size={window.innerWidth < 600 ? "small" : "medium"}
                 />
               </Grid>
               <Grid item xs={12} md={6}>
-                <TextField 
-                  fullWidth 
-                  label="Email" 
-                  variant="outlined" 
+                <TextField
+                  fullWidth
+                  label="Email"
+                  variant="outlined"
                   size={window.innerWidth < 600 ? "small" : "medium"}
                 />
               </Grid>
               <Grid item xs={12}>
-                <TextField 
-                  fullWidth 
-                  label="Message" 
-                  variant="outlined" 
-                  multiline 
+                <TextField
+                  fullWidth
+                  label="Message"
+                  variant="outlined"
+                  multiline
                   rows={window.innerWidth < 600 ? 3 : 4}
                   size={window.innerWidth < 600 ? "small" : "medium"}
                 />
               </Grid>
               <Grid item xs={12}>
-                <Button 
-                  variant="contained" 
+                <Button
+                  variant="contained"
                   color="primary"
                   size={window.innerWidth < 600 ? "medium" : "large"}
-                  sx={{ 
+                  sx={{
                     width: { xs: '100%', sm: 'auto' },
                     px: { xs: 3, sm: 4 }
                   }}
