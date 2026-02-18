@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: dr-desai-backend
+    env: node
+    region: singapore  # Closest to India
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false  # Set this manually in Render dashboard (never commit!)
+      - key: JWT_SECRET
+        sync: false  # Set this manually in Render dashboard (never commit!)

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment variables - NEVER commit this!
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Debug scripts (not needed in production)
+check-user-details.js
+debug-users.js
+test-api.js
+test-api-simple.js
+test-endpoint.js
+test-login-and-api.js
+test-vitals-api.js
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

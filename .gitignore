@@ -1,0 +1,8 @@
+# Root gitignore
+node_modules/
+.env
+.env.local
+.env.*.local
+dist/
+.DS_Store
+Thumbs.db
